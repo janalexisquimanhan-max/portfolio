@@ -10,9 +10,9 @@ $members = array(
         'id'          => 'member-1',
         'name'        => 'Pabulario Sandrick Jan',
         'role'        => 'PM/Project manager',
-        'location'    => '',
+        'location'    => 'Opol Misamis Oriental',
         'age'         => '21',
-        'gender'      => '',
+        'gender'      => 'M',
         'image'       => 'pabulario.png',
         'theme'       => 'army',
         'interest'    => 'Army inspired',
@@ -25,27 +25,27 @@ $members = array(
         'id'          => 'member-2',
         'name'        => 'Dayanan Archie',
         'role'        => 'Technical Writer',
-        'location'    => '',
-        'age'         => '',
-        'gender'      => '',
+        'location'    => 'Igpit Opol Misamis Oriental',
+        'age'         => '21',
+        'gender'      => 'Female',
         'image'       => 'dayanan.png',
         'theme'       => 'volleyball',
         'interest'    => 'Volleyball',
         'placeholder' => 'https://placehold.co/400x450/21133f/ffffff?text=Dayanan+Archie',
         'description' => 'I create and work on our technical papers.',
-        'skills'      => 'good at writing in papers',
+        'skills'      => array('Technical Writing', 'Documentation', 'Research & Analysis', 'Content Editing'),
         'email'       => 'occ.daynan.archie@gmail.com'
     ),
     'member-3' => array(
         'id'          => 'member-3',
         'name'        => 'Fernandez Nathaniel',
         'role'        => 'System Analyst',
-        'location'    => '',
-        'age'         => '',
-        'gender'      => '',
+        'location'    => 'Binuhan, Taboc Opol Misamis Oriental',
+        'age'         => '22',
+        'gender'      => 'Male',
         'image'       => 'fernandez.png',
-        'theme'       => 'gaming',
-        'interest'    => 'Online gaming',
+        'theme'       => 'gamer',
+        'interest'    => 'FreeLancer',
         'placeholder' => 'https://placehold.co/400x450/9470d3/ffffff?text=Fernandez+Nathaniel',
         'description' => 'I make the blueprint of our project and also i work for the backend.',
         'skills'      => array('HTML', 'CSS', 'JavaScript', 'React'),
@@ -55,9 +55,9 @@ $members = array(
         'id'          => 'member-4',
         'name'        => 'Quimanhan Jan Alexis',
         'role'        => 'Programmer',
-        'location'    => '',
-        'age'         => '',
-        'gender'      => '',
+        'location'    => 'Camaroc, Opol Misamis Oriental',
+        'age'         => '21',
+        'gender'      => 'Male',
         'image'       => 'quimanhan.png',
         'theme'       => 'gaming-volleyball',
         'interest'    => 'Gaming + volleyball',
@@ -111,7 +111,7 @@ $member = $members[$slug];
 // Image fallback
 $img_file = get_template_directory() . '/images/' . $member['image'];
 $img_url  = file_exists($img_file)
-    ? get_template_directory_uri() . '/images/' . rawurlencode($member['image']) . '?v=2'
+    ? get_template_directory_uri() . '/images/' . rawurlencode($member['image']) . '?v=4'
     : ($member['placeholder'] ?? 'https://placehold.co/400x450/6842a6/ffffff?text=' . urlencode($member['name']));
 ?>
 
@@ -211,7 +211,15 @@ $img_url  = file_exists($img_file)
 
         <div class="skills-grid">
 
-            <?php foreach ($member['skills'] as $index => $skill) : ?>
+            <?php 
+            $skills_list = is_array($member['skills'] ?? null)
+                ? $member['skills']
+                : (is_string($member['skills'] ?? null) && trim($member['skills']) !== ''
+                    ? array_map('trim', explode(',', $member['skills']))
+                    : array());
+
+            foreach ($skills_list as $index => $skill) : 
+            ?>
 
                 <div class="skill-card">
                     <span class="skill-number">
@@ -263,9 +271,15 @@ $img_url  = file_exists($img_file)
 
 </section>
 
+<?php
+$portfolio_url = function_exists('team_portfolio_get_portfolio_url')
+    ? team_portfolio_get_portfolio_url()
+    : home_url('/?view=portfolio');
+$back_to_team_url = $portfolio_url . '#members';
+?>
 <div class="individual-back container">
-    <a href="<?php echo esc_url(home_url('/#members')); ?>" class="btn btn-outline">
-        ← Back to Our Team
+    <a href="<?php echo esc_url($back_to_team_url); ?>" class="btn btn-outline back-to-team-btn">
+        <span class="back-arrow" aria-hidden="true">←</span> Back to Our Team
     </a>
 </div>
 

@@ -1,24 +1,127 @@
-<?php get_header(); ?>
+<?php 
+get_header(); 
+
+$all_members = function_exists('team_portfolio_get_members') ? team_portfolio_get_members() : array();
+
+// Helper to resolve the best image for hero avatars
+if (!function_exists('team_portfolio_get_hero_avatar_url')) {
+    function team_portfolio_get_hero_avatar_url($m_id, $m_data) {
+        $theme_dir = get_template_directory();
+        $theme_uri = get_template_directory_uri();
+        $candidates = array();
+
+        if (!empty($m_data['image'])) {
+            $candidates[] = $m_data['image'];
+        }
+
+        $defaults = array(
+            'member-1' => array('member P.png', 'pabulario.png'),
+            'member-2' => array('member D.png', 'dayanan.png'),
+            'member-3' => array('member F.jpg', 'fernandez.png'),
+            'member-4' => array('member Q.png', 'quimanhan.png'),
+        );
+
+        if (isset($defaults[$m_id])) {
+            foreach ($defaults[$m_id] as $f) {
+                if (!in_array($f, $candidates)) {
+                    $candidates[] = $f;
+                }
+            }
+        }
+
+        foreach ($candidates as $candidate) {
+            if (file_exists($theme_dir . '/images/' . $candidate)) {
+                return $theme_uri . '/images/' . rawurlencode($candidate) . '?v=3';
+            }
+        }
+
+        return !empty($m_data['placeholder']) 
+            ? $m_data['placeholder'] 
+            : 'https://placehold.co/400x450/6842a6/ffffff?text=' . urlencode($m_data['name']);
+    }
+}
+
+$left_member_ids  = array('member-1', 'member-2');
+$right_member_ids = array('member-3', 'member-4');
+$welcome_url      = function_exists('team_portfolio_get_welcome_url') ? team_portfolio_get_welcome_url() : home_url('/');
+?>
 
 <!-- HOME -->
 <section class="hero" id="home">
     <div class="hero-glow-1"></div>
     <div class="hero-glow-2"></div>
 
-    <div class="container hero-container">
-        <div class="hero-badge">✦ INNOVATION • CREATIVITY • CODE ✦</div>
+    <div class="container hero-layout">
 
-        <h1>We Are <span>UNCHAKA</span></h1>
-
-        <p class="hero-subtitle">
-            Welcome to our team portfolio! We are a dynamic four-member team
-            showcasing our development skills, technical creativity, and real-world projects.
-        </p>
-
-        <div class="hero-actions">
-            <a href="#members" class="btn btn-primary">Meet Our Team ↓</a>
-            <a href="<?php echo esc_url(function_exists('team_portfolio_get_welcome_url') ? team_portfolio_get_welcome_url() : home_url('/')); ?>" class="btn btn-outline">✦ 3D Welcome</a>
+        <!-- TWO PHOTOS ON THE LEFT -->
+        <div class="hero-members-col hero-members-left" aria-label="Team Members (Left)">
+            <?php foreach ($left_member_ids as $idx => $m_id): 
+                if (!isset($all_members[$m_id])) continue;
+                $m = $all_members[$m_id];
+                $p_url = function_exists('team_portfolio_get_member_url') 
+                    ? team_portfolio_get_member_url($m_id) 
+                    : add_query_arg(array('view' => 'member', 'member' => $m_id), home_url('/'));
+                $avatar_url = team_portfolio_get_hero_avatar_url($m_id, $m);
+            ?>
+                <a href="<?php echo esc_url($p_url); ?>" 
+                   class="hero-member-card hero-member-card--left hero-member-card--<?php echo esc_attr($idx + 1); ?>" 
+                   title="Click to view <?php echo esc_attr($m['name']); ?>'s Portfolio">
+                    <div class="hero-member-avatar-wrap">
+                        <img src="<?php echo esc_url($avatar_url); ?>" alt="<?php echo esc_attr($m['name']); ?>" class="hero-member-avatar">
+                        <span class="hero-member-ring"></span>
+                    </div>
+                    <div class="hero-member-info">
+                        <span class="hero-member-name"><?php echo esc_html($m['name']); ?></span>
+                        <span class="hero-member-role"><?php echo esc_html($m['role']); ?></span>
+                        <span class="hero-member-cta">View Portfolio →</span>
+                    </div>
+                </a>
+            <?php endforeach; ?>
         </div>
+
+        <!-- CENTER HERO CONTENT -->
+        <div class="hero-center-content hero-container">
+            <div class="hero-badge">✦ INNOVATION • CREATIVITY • CODE ✦</div>
+
+            <h1>We Are <span>UNCHAKA</span></h1>
+
+            <p class="hero-subtitle">
+                Welcome to our team portfolio! We are a dynamic four-member team
+                showcasing our development skills, technical creativity, and real-world projects.
+            </p>
+
+            <div class="hero-actions">
+                <a href="#members" class="btn btn-primary">Meet Our Team ↓</a>
+                <a href="<?php echo esc_url($welcome_url); ?>" class="btn btn-outline">✦ 3D Welcome</a>
+            </div>
+        </div>
+
+        <!-- TWO PHOTOS ON THE RIGHT -->
+        <div class="hero-members-col hero-members-right" aria-label="Team Members (Right)">
+            <?php foreach ($right_member_ids as $idx => $m_id): 
+                if (!isset($all_members[$m_id])) continue;
+                $m = $all_members[$m_id];
+                $p_url = function_exists('team_portfolio_get_member_url') 
+                    ? team_portfolio_get_member_url($m_id) 
+                    : add_query_arg(array('view' => 'member', 'member' => $m_id), home_url('/'));
+                $avatar_url = team_portfolio_get_hero_avatar_url($m_id, $m);
+            ?>
+                <a href="<?php echo esc_url($p_url); ?>" 
+                   class="hero-member-card hero-member-card--right hero-member-card--<?php echo esc_attr($idx + 3); ?>" 
+                   title="Click to view <?php echo esc_attr($m['name']); ?>'s Portfolio">
+                    <div class="hero-member-avatar-wrap">
+                        <img src="<?php echo esc_url($avatar_url); ?>" alt="<?php echo esc_attr($m['name']); ?>" class="hero-member-avatar">
+                        <span class="hero-member-ring"></span>
+                    </div>
+                    <div class="hero-member-info">
+                        <span class="hero-member-name"><?php echo esc_html($m['name']); ?></span>
+                        <span class="hero-member-role"><?php echo esc_html($m['role']); ?></span>
+                        <span class="hero-member-cta">View Portfolio →</span>
+                    </div>
+                </a>
+            <?php endforeach; ?>
+        </div>
+
     </div>
 </section>
 
@@ -83,7 +186,7 @@
             foreach ($members as $m_id => $m_data) :
                 $img_file = get_template_directory() . '/images/' . $m_data['image'];
                 $img_url  = file_exists($img_file)
-                    ? get_template_directory_uri() . '/images/' . rawurlencode($m_data['image']) . '?v=2'
+                    ? get_template_directory_uri() . '/images/' . rawurlencode($m_data['image']) . '?v=3'
                     : ($m_data['placeholder'] ?? 'https://placehold.co/400x450/6842a6/ffffff?text=' . urlencode($m_data['name']));
                 $profile_url = function_exists('team_portfolio_get_member_url')
                     ? team_portfolio_get_member_url($m_id)
