@@ -62,6 +62,52 @@ document.addEventListener("DOMContentLoaded", function () {
             observer.observe(el);
         });
     }
+
+    const resumeTriggers = document.querySelectorAll('.resume-trigger');
+    resumeTriggers.forEach(function (trigger) {
+        trigger.addEventListener('click', function () {
+            const dialog = document.getElementById(trigger.dataset.dialog);
+            if (dialog && typeof dialog.showModal === 'function') {
+                dialog.showModal();
+            }
+        });
+    });
+
+    document.querySelectorAll('.resume-dialog').forEach(function (dialog) {
+        const closeButton = dialog.querySelector('.resume-dialog-close');
+        const closeDialog = function () {
+            if (!dialog.open || dialog.classList.contains('is-closing')) {
+                return;
+            }
+
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (reduceMotion) {
+                dialog.close();
+                return;
+            }
+
+            dialog.classList.add('is-closing');
+            window.setTimeout(function () {
+                dialog.close();
+                dialog.classList.remove('is-closing');
+            }, 240);
+        };
+
+        if (closeButton) {
+            closeButton.addEventListener('click', function () {
+                closeDialog();
+            });
+        }
+        dialog.addEventListener('click', function (event) {
+            if (event.target === dialog) {
+                closeDialog();
+            }
+        });
+        dialog.addEventListener('cancel', function (event) {
+            event.preventDefault();
+            closeDialog();
+        });
+    });
 });
 </script>
 

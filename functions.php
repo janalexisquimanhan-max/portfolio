@@ -35,6 +35,7 @@ function team_portfolio_get_members() {
             'placeholder' => 'https://placehold.co/400x450/6842a6/ffffff?text=Pabulario+Sandrick+Jan',
             'description' => 'I lead our team and develop innovative web and mobile applications.',
             'skills'      => array('HTML', 'CSS', 'JavaScript', 'PHP', 'Laravel'),
+            'resume'      => 'resume-member-1.jpg',
             'email'       => 'Sandrickjanpabulario@gmail.com'
         ),
         'member-2' => array(
@@ -50,6 +51,7 @@ function team_portfolio_get_members() {
             'placeholder' => 'https://placehold.co/400x450/21133f/ffffff?text=Dayanan+Archie',
             'description' => 'I create and work on our technical papers.',
             'skills'      => array('Figma', 'UI Design', 'UX Research', 'CSS'),
+            'resume'      => 'resume-member-2.jpg',
             'email'       => 'occ.daynan.archie@gmail.com'
         ),
         'member-3' => array(
@@ -65,6 +67,7 @@ function team_portfolio_get_members() {
             'placeholder' => 'https://placehold.co/400x450/9470d3/ffffff?text=Fernandez+Nathaniel',
             'description' => 'I make the blueprint of our project and also make the database.',
             'skills'      => array('HTML', 'CSS', 'JavaScript', 'React'),
+            'resume'      => 'hi.jpg',
             'email'       => 'occ.fernandez.nathaniel@example.com'
         ),
         'member-4' => array(
@@ -80,6 +83,7 @@ function team_portfolio_get_members() {
             'placeholder' => 'https://placehold.co/400x450/49306e/ffffff?text=Quimanhan+Jan+Alexis',
             'description' => 'I develop the application and the backend of our project.',
             'skills'      => array('PHP', 'Laravel', 'MySQL', 'Database Design'),
+            'resume'      => 'resume-member-4.jpg',
             'email'       => 'janalexisquimanhan@gmail.com'
         )
     );

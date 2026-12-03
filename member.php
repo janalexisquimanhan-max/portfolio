@@ -19,6 +19,7 @@ $members = array(
         'placeholder' => 'https://placehold.co/400x450/6842a6/ffffff?text=Pabulario+Sandrick+Jan',
         'description' => 'I lead our team and develop innovative web and mobile applications.',
         'skills'      => array('HTML', 'CSS', 'JavaScript', 'PHP', 'Laravel'),
+        'resume'      => 'resume-member-1.jpg',
         'email'       => 'Sandrickjanpabulario@gmail.com'
     ),
     'member-2' => array(
@@ -34,6 +35,7 @@ $members = array(
         'placeholder' => 'https://placehold.co/400x450/21133f/ffffff?text=Dayanan+Archie',
         'description' => 'I create and work on our technical papers.',
         'skills'      => array('Technical Writing', 'Documentation', 'Research & Analysis', 'Content Editing'),
+        'resume'      => 'resume-member-2.jpg',
         'email'       => 'occ.daynan.archie@gmail.com'
     ),
     'member-3' => array(
@@ -49,6 +51,7 @@ $members = array(
         'placeholder' => 'https://placehold.co/400x450/9470d3/ffffff?text=Fernandez+Nathaniel',
         'description' => 'I make the blueprint of our project and also i work for the backend.',
         'skills'      => array('HTML', 'CSS', 'JavaScript', 'React'),
+        'resume'      => 'hi.jpg',
         'email'       => 'occ.fernandez.nathaniel@example.com'
     ),
     'member-4' => array(
@@ -64,6 +67,7 @@ $members = array(
         'placeholder' => 'https://placehold.co/400x450/49306e/ffffff?text=Quimanhan+Jan+Alexis',
         'description' => 'I develop the application and the backend of our project and also the database.',
         'skills'      => array('PHP', 'Laravel', 'MySQL', 'Database Design'),
+        'resume'      => 'resume-member-4.jpg',
         'email'       => 'janalexisquimanhan@gmail.com'
     )
 );
@@ -113,6 +117,11 @@ $img_file = get_template_directory() . '/images/' . $member['image'];
 $img_url  = file_exists($img_file)
     ? get_template_directory_uri() . '/images/' . rawurlencode($member['image']) . '?v=4'
     : ($member['placeholder'] ?? 'https://placehold.co/400x450/6842a6/ffffff?text=' . urlencode($member['name']));
+
+$resume_file = get_template_directory() . '/images/' . ($member['resume'] ?? '');
+$resume_url  = file_exists($resume_file)
+    ? get_template_directory_uri() . '/images/' . rawurlencode($member['resume']) . '?v=' . time()
+    : '';
 ?>
 
 <section class="individual-hero individual-hero--<?php echo esc_attr($member['theme'] ?? 'default'); ?>">
@@ -176,6 +185,12 @@ $img_url  = file_exists($img_file)
                    class="btn">
                     Contact Me <span aria-hidden="true">→</span>
                 </a>
+                <button type="button"
+                        class="btn resume-trigger"
+                        data-dialog="resume-dialog"
+                        aria-haspopup="dialog">
+                    View Resume <span aria-hidden="true">↗</span>
+                </button>
                 <span class="individual-email"><?php echo esc_html($member['email']); ?></span>
             </div>
 
@@ -199,6 +214,29 @@ $img_url  = file_exists($img_file)
     </div>
 
 </section>
+
+<dialog class="resume-dialog" id="resume-dialog" aria-label="<?php echo esc_attr($member['name']); ?> Resume">
+    <div class="resume-dialog-header">
+        <div>
+            <span class="resume-dialog-label">CURRICULUM VITAE</span>
+            <h2><?php echo esc_html($member['name']); ?> - Resume</h2>
+        </div>
+        <button type="button" class="resume-dialog-close" aria-label="Close resume">×</button>
+    </div>
+
+    <?php if ($resume_url !== '') : ?>
+        <img
+            class="resume-image"
+            src="<?php echo esc_url($resume_url); ?>"
+            alt="<?php echo esc_attr($member['name']); ?> resume"
+        >
+    <?php else : ?>
+        <div class="resume-empty">
+            <strong>Resume image is not uploaded yet.</strong>
+            <span>Upload it as <code><?php echo esc_html($member['resume']); ?></code> in the theme images folder.</span>
+        </div>
+    <?php endif; ?>
+</dialog>
 
 <section class="individual-skills">
 
