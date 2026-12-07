@@ -83,7 +83,7 @@ $welcome_url      = function_exists('team_portfolio_get_welcome_url') ? team_por
         <div class="hero-center-content hero-container">
             <div class="hero-badge">✦ INNOVATION • CREATIVITY • CODE ✦</div>
 
-            <h1>We Are <span>UNCHAKA</span></h1>
+            <h1>We Are TEAM<span>PURA</span></h1>
 
             <p class="hero-subtitle">
                 Welcome to our team portfolio! We are a dynamic four-member team
@@ -132,18 +132,17 @@ $welcome_url      = function_exists('team_portfolio_get_welcome_url') ? team_por
         <div class="section-title">
             <span class="section-tag">✦ WHO WE ARE ✦</span>
             <h2>About Our Team</h2>
-            <p>Passionate creators building the future together</p>
+            <p>Four students learning, creating, and growing together</p>
         </div>
 
         <div class="about-card">
             <p class="about-lead">
-                We are <strong>Team UNCHAKA</strong>, a focused group of four aspiring technology professionals
-                dedicated to solving real-world problems through innovative software, accessible user interfaces,
-                and solid system architecture.
+                We are <strong>Team PURA</strong>, a group of four Bachelor of Science in Information Technology students
+                working together to build our skills and create useful technology projects.
             </p>
             <p>
-                Our mission is to combine leadership, thorough technical analysis, intuitive design, and robust programming
-                into projects that make an impact. Through close collaboration and continuous learning, we turn ideas into reality.
+                As students, we bring together our different strengths in planning, research, design, and programming.
+                Each project gives us a chance to learn, solve problems, and apply what we study in class.
             </p>
 
             <div class="about-highlights-grid">
@@ -293,43 +292,31 @@ $welcome_url      = function_exists('team_portfolio_get_welcome_url') ? team_por
         <?php
         $projects = array(
             array(
-                'id' => 'team-portfolio-hub',
-                'category' => 'Web Application',
-                'title' => 'Team Portfolio Hub',
-                'description' => 'A full-featured team portfolio web portal featuring dynamic routing, individual member showcases, interactive 3D landing experiences, and responsive multi-device design.',
-                'image' => 'project-portfolio-preview.svg',
+                'id' => 'ojt-management-system',
+                'category' => 'Web & Mobile Application',
+                'title' => 'OJT Management System',
+                'description' => 'A comprehensive web-based and mobile OJT Management System designed to streamline internship coordination, automate attendance monitoring through facial recognition, and manage student documentation and internship progress. It connects students, coordinators, supervisors, and partner organizations through one centralized platform.',
+                'image' => 'project1.png',
                 'gallery' => array(
-                    array('image' => 'project-portfolio-preview.svg', 'caption' => 'Portfolio dashboard example'),
-                    array('image' => 'project-portfolio-members.svg', 'caption' => 'Team members page example'),
-                    array('image' => 'project-portfolio-profile.svg', 'caption' => 'Individual portfolio page example')
+                    array('image' => 'project1.png', 'caption' => 'OJT Management System preview'),
+                    array('image' => 'project2.png', 'caption' => 'OJT Management System preview'),
+                    array('image' => 'project4.png', 'caption' => 'OJT Management System preview')
                 ),
-                'technologies' => array('WordPress', 'PHP', 'CSS3')
+                'technologies' => array('Laravel', 'React', 'JSX')
             ),
             array(
-                'id' => 'management-analytics',
-                'category' => 'Database System',
-                'title' => 'Management & Analytics System',
-                'description' => 'A comprehensive system developed to solve real-world organizational tracking, database optimization, and operational reporting with role-based access.',
-                'image' => 'project-analytics-preview.svg',
+                'id' => 'smart-rice-warehouse',
+                'category' => 'Internet of Things',
+                'title' => 'Smart Rice Warehouse',
+                'description' => 'A comprehensive IoT-based Smart Rice Warehouse Monitoring and Management System designed to address real-world challenges in rice storage through real-time environmental monitoring, automated control, data management, and operational reporting.',
+                'image' => 'IoT-Enabled Rice Warehouse Blueprint.png',
                 'gallery' => array(
-                    array('image' => 'project-analytics-preview.svg', 'caption' => 'Analytics dashboard example'),
-                    array('image' => 'project-analytics-records.svg', 'caption' => 'Records management page example'),
-                    array('image' => 'project-analytics-report.svg', 'caption' => 'Performance report example')
+                    array('image' => 'IoT-Enabled Rice Warehouse Blueprint.png', 'caption' => 'IoT-enabled rice warehouse blueprint'),
+                    array('image' => 'rice.png', 'caption' => 'Smart rice warehouse project preview'),
+                    array('image' => 'yes.png', 'caption' => 'Smart rice warehouse project preview'),
+                    array('image' => 'no.png', 'caption' => 'Smart rice warehouse project preview')
                 ),
-                'technologies' => array('MySQL', 'PHP', 'System Analysis')
-            ),
-            array(
-                'id' => 'interactive-digital-solution',
-                'category' => 'Collaborative Platform',
-                'title' => 'Interactive Digital Solution',
-                'description' => 'A creative multi-user project demonstrating collaborative frontend design, agile project management, and clean technical documentation.',
-                'image' => 'project-platform-preview.svg',
-                'gallery' => array(
-                    array('image' => 'project-platform-preview.svg', 'caption' => 'Collaborative workspace example'),
-                    array('image' => 'project-platform-board.svg', 'caption' => 'Team task board example'),
-                    array('image' => 'project-platform-chat.svg', 'caption' => 'Team messaging page example')
-                ),
-                'technologies' => array('JavaScript', 'UI/UX', 'Agile')
+                'technologies' => array('ESP32', 'Arduino IDE')
             )
         );
         ?>
@@ -341,7 +328,7 @@ $welcome_url      = function_exists('team_portfolio_get_welcome_url') ? team_por
                             data-open-project-gallery="<?php echo esc_attr($project['id']); ?>"
                             aria-label="<?php echo esc_attr('View examples for ' . $project['title']); ?>">
                         <img src="<?php echo esc_url(get_template_directory_uri() . '/images/' . $project['image']); ?>"
-                             alt="">
+                             alt="<?php echo esc_attr($project['title'] . ' project preview'); ?>">
                         <span>Sample preview · View project examples <span aria-hidden="true">→</span></span>
                     </button>
                     <div class="project-card-content">
@@ -392,33 +379,6 @@ $welcome_url      = function_exists('team_portfolio_get_welcome_url') ? team_por
     </div>
 </section>
 
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-    document.querySelectorAll('[data-open-project-gallery]').forEach(function (button) {
-        button.addEventListener('click', function () {
-            var projectId = button.getAttribute('data-open-project-gallery');
-            var gallery = document.getElementById('project-gallery-' + projectId);
-            if (gallery && typeof gallery.showModal === 'function') {
-                gallery.showModal();
-            }
-        });
-    });
-
-    document.querySelectorAll('dialog[data-project-gallery]').forEach(function (gallery) {
-        var closeButton = gallery.querySelector('[data-close-project-gallery]');
-        closeButton.addEventListener('click', function () {
-            gallery.close();
-        });
-
-        gallery.addEventListener('click', function (event) {
-            if (event.target === gallery) {
-                gallery.close();
-            }
-        });
-    });
-});
-</script>
-
 <!-- CONTACT -->
 <section class="section-contact" id="contact">
     <div class="container">
@@ -439,7 +399,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
                 <div class="contact-detail">
                     <span class="contact-detail-icon" aria-hidden="true">✉</span>
-                <a href="mailto:TEAMUNCHAKA@gmail.com">TEAMUNCHAKA@gmail.com</a>
+                <a href="mailto:TEAMPURA@gmail.com">TEAMPURA@gmail.com</a>
                 </div>
 
                 <div class="contact-quick-links">

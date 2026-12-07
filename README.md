@@ -1,7 +1,7 @@
-# 🌟 Team UNCHAKA WordPress Professional Portfolio
+# 🌟 Team PURA WordPress Professional Portfolio
 
 ## 📌 Project Overview
-The **Team UNCHAKA WordPress Professional Portfolio** is a custom team-developed website created as the final project for the **Cloud Computing** subject of the **Bachelor of Science in Information Technology (BSIT)** program.
+The **Team PURA WordPress Professional Portfolio** is a custom team-developed website created as the final project for the **Cloud Computing** subject of the **Bachelor of Science in Information Technology (BSIT)** program.
 
 The portfolio showcases the team's identity, members, technical skills, projects, and professional information through a customized, cyber-themed modern WordPress theme featuring a 3D welcome experience, floating island navigation, and dedicated individual portfolio pages.
 
@@ -74,10 +74,10 @@ portfolio/
 | **`front-page.php`** | Front page controller routing visitors seamlessly between the 3D Welcome splash page and the main portfolio. |
 | **`index.php`** | Contains the main structure and sections of the portfolio (Hero with flanking clickable cards, About, Members, Skills, Projects, Contact). |
 | **`header.php`** | Outputs head metadata, Google Fonts, cache-busting stylesheet links, and the floating top-center island navigation bar. |
-| **`footer.php`** | Renders footer copyright, mobile menu toggle scripts, smooth anchor scroll observers, and landing pulse animations. |
+| **`footer.php`** | Renders footer copyright, mobile menu toggle scripts, smooth anchor scroll observers, landing pulse animations, project dialogs, resume dialogs, and the theme-wide image lightbox. |
 | **`member.php`** | Dedicated individual portfolio template displaying member profiles, theme badges, skill cards, and project highlights. |
 | **`welcome.php`** | Standalone 3D interactive welcome splash page featuring an animated poster backdrop, floating badges, and perspective tilt cards. |
-| **`style.css`** | Defines the visual design, typography, glowing cyberpunk palette, frosted glassmorphism, and responsive styling. |
+| **`style.css`** | Defines the visual design, typography, glowing cyberpunk palette, frosted glassmorphism, image lightbox, project dialogs, and responsive styling. |
 | **`images/`** | Stores the team's official posters, profile photos, cutout avatars, and project illustration SVGs. |
 
 ---
@@ -91,6 +91,11 @@ The custom JavaScript scripts enhance the user experience through the following 
 - **Mobile Navigation Drawer**: Responsive menu toggle button with smooth expand/collapse transitions for small screens.
 - **Smooth Anchor Scroll & Section Landing Pulse**: Automatically offsets fixed navigation headers and triggers a luminous accent pulse when jumping back to specific sections (e.g. `#members`).
 - **Scroll Reveal Animations**: Uses `IntersectionObserver` to gracefully animate elements into view as the user scrolls down the page.
+- **Image Zoom / Lightbox**: Every portfolio image can be clicked or keyboard-focused and opened in a full-screen-style modal lightbox.
+- **Lightbox Controls**: Zoomed images can be closed using the close button, the `Escape` key, or a click outside the image viewer.
+- **Project Galleries**: Project preview cards open accessible modal dialogs containing the project's image gallery and sample descriptions.
+- **Resume Viewer**: Member resume images open in an animated modal and can be closed using the close button, backdrop click, or `Escape` key.
+- **Member Dancing GIF Toggle**: Dayanan, Pabulario, and Fernandez can click their profile photo or the button below it to switch between the normal photo and their individual dancing GIF.
 
 ---
 
@@ -108,6 +113,9 @@ The custom JavaScript scripts enhance the user experience through the following 
 - [x] Implement smooth anchor scroll compensation and target pulse animations.
 - [x] Polish mobile and tablet responsiveness across all breakpoints.
 - [x] Fix PHP 8 type safety for dynamic skill and project arrays.
+- [x] Add project gallery dialogs and resume dialogs.
+- [x] Add a theme-wide clickable image zoom/lightbox for portraits, posters, resumes, and project images.
+- [x] Add keyboard and mouse controls for opening and closing the image lightbox.
 - [x] Create comprehensive project documentation in `README.md`.
 - [ ] Perform final production deployment and cloud hosting configuration.
 

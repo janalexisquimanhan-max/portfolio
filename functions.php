@@ -34,7 +34,7 @@ function team_portfolio_get_members() {
             'interest'    => 'Army inspired',
             'placeholder' => 'https://placehold.co/400x450/6842a6/ffffff?text=Pabulario+Sandrick+Jan',
             'description' => 'I lead our team and develop innovative web and mobile applications.',
-            'skills'      => array('HTML', 'CSS', 'JavaScript', 'PHP', 'Laravel'),
+            'skills'      => array('Project Planning', 'Team Coordination', 'Web Development', 'PHP', 'Laravel'),
             'resume'      => 'resume-member-1.jpg',
             'email'       => 'Sandrickjanpabulario@gmail.com'
         ),
@@ -50,7 +50,7 @@ function team_portfolio_get_members() {
             'interest'    => 'Volleyball',
             'placeholder' => 'https://placehold.co/400x450/21133f/ffffff?text=Dayanan+Archie',
             'description' => 'I create and work on our technical papers.',
-            'skills'      => array('Figma', 'UI Design', 'UX Research', 'CSS'),
+            'skills'      => array('Technical Writing', 'Documentation', 'Research & Analysis', 'Content Editing'),
             'resume'      => 'resume-member-2.jpg',
             'email'       => 'occ.daynan.archie@gmail.com'
         ),
@@ -66,7 +66,7 @@ function team_portfolio_get_members() {
             'interest'    => 'Online gaming',
             'placeholder' => 'https://placehold.co/400x450/9470d3/ffffff?text=Fernandez+Nathaniel',
             'description' => 'I make the blueprint of our project and also make the database.',
-            'skills'      => array('HTML', 'CSS', 'JavaScript', 'React'),
+            'skills'      => array('System Analysis', 'Requirements Gathering', 'System Blueprinting', 'Database Design', 'Workflow Modeling'),
             'resume'      => 'hi.jpg',
             'email'       => 'occ.fernandez.nathaniel@example.com'
         ),
@@ -82,7 +82,7 @@ function team_portfolio_get_members() {
             'interest'    => 'Gaming + volleyball',
             'placeholder' => 'https://placehold.co/400x450/49306e/ffffff?text=Quimanhan+Jan+Alexis',
             'description' => 'I develop the application and the backend of our project.',
-            'skills'      => array('PHP', 'Laravel', 'MySQL', 'Database Design'),
+            'skills'      => array('PHP', 'Laravel', 'MySQL', 'Backend Development', 'Database Design'),
             'resume'      => 'resume-member-4.jpg',
             'email'       => 'janalexisquimanhan@gmail.com'
         )
@@ -222,7 +222,7 @@ function team_portfolio_handle_contact_form() {
     $body .= "\nSubject: {$subject}\n\n{$message}";
 
     $sent = wp_mail(
-        'TEAMUNCHAKA@gmail.com',
+        'TEAMPURA@gmail.com',
         'Portfolio contact: ' . $subject,
         $body,
         array('Reply-To: ' . $name . ' <' . $email . '>')

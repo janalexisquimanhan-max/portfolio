@@ -25,7 +25,7 @@ $portfolio_url = function_exists('team_portfolio_get_portfolio_url') ? team_port
     <div class="container header-content">
 
         <a href="<?php echo esc_url($portfolio_url); ?>" class="logo">
-            TEAM<span>UNCHAKA</span>
+            TEAM<span>PURA</span>
         </a>
 
         <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
