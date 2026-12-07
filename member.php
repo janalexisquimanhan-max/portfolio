@@ -197,13 +197,13 @@ $project_galleries = array(
 
 // Image fallback
 $img_file = get_template_directory() . '/images/' . $member['image'];
-$img_url  = file_exists($img_file)
-    ? get_template_directory_uri() . '/images/' . rawurlencode($member['image']) . '?v=4'
+$img_url  = is_file($img_file)
+    ? get_template_directory_uri() . '/images/' . rawurlencode($member['image']) . '?v=' . filemtime($img_file)
     : ($member['placeholder'] ?? 'https://placehold.co/400x450/6842a6/ffffff?text=' . urlencode($member['name']));
 
 $resume_file = get_template_directory() . '/images/' . ($member['resume'] ?? '');
-$resume_url  = file_exists($resume_file)
-    ? get_template_directory_uri() . '/images/' . rawurlencode($member['resume']) . '?v=' . time()
+$resume_url  = is_file($resume_file)
+    ? get_template_directory_uri() . '/images/' . rawurlencode($member['resume']) . '?v=' . filemtime($resume_file)
     : '';
 ?>
 

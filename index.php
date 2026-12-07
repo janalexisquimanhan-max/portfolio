@@ -30,13 +30,14 @@ if (!function_exists('team_portfolio_get_hero_avatar_url')) {
         }
 
         foreach ($candidates as $candidate) {
-            if (file_exists($theme_dir . '/images/' . $candidate)) {
-                return $theme_uri . '/images/' . rawurlencode($candidate) . '?v=3';
+            $image_path = $theme_dir . '/images/' . $candidate;
+            if (is_file($image_path)) {
+                return $theme_uri . '/images/' . rawurlencode($candidate) . '?v=' . filemtime($image_path);
             }
         }
 
-        return !empty($m_data['placeholder']) 
-            ? $m_data['placeholder'] 
+        return !empty($m_data['placeholder'])
+            ? $m_data['placeholder']
             : 'https://placehold.co/400x450/6842a6/ffffff?text=' . urlencode($m_data['name']);
     }
 }
@@ -184,8 +185,8 @@ $welcome_url      = function_exists('team_portfolio_get_welcome_url') ? team_por
             $members = function_exists('team_portfolio_get_members') ? team_portfolio_get_members() : array();
             foreach ($members as $m_id => $m_data) :
                 $img_file = get_template_directory() . '/images/' . $m_data['image'];
-                $img_url  = file_exists($img_file)
-                    ? get_template_directory_uri() . '/images/' . rawurlencode($m_data['image']) . '?v=3'
+                $img_url  = is_file($img_file)
+                    ? get_template_directory_uri() . '/images/' . rawurlencode($m_data['image']) . '?v=' . filemtime($img_file)
                     : ($m_data['placeholder'] ?? 'https://placehold.co/400x450/6842a6/ffffff?text=' . urlencode($m_data['name']));
                 $profile_url = function_exists('team_portfolio_get_member_url')
                     ? team_portfolio_get_member_url($m_id)
