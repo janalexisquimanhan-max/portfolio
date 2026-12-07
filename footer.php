@@ -198,9 +198,9 @@ document.addEventListener("DOMContentLoaded", function () {
                     observer.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.12 });
+        }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
 
-        document.querySelectorAll('.section-title, .member-card, .skill-card, .project-card, .about-card, .contact-panel').forEach(function (el) {
+        document.querySelectorAll('.section-title, .member-card, .skill-card, .project-card, .about-card, .contact-panel, .individual-photo-frame').forEach(function (el) {
             el.classList.add('reveal-on-scroll');
             observer.observe(el);
         });

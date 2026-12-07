@@ -319,7 +319,7 @@ $resume_url  = file_exists($resume_file)
 <dialog class="resume-dialog" id="resume-dialog" aria-label="<?php echo esc_attr($member['name']); ?> Resume">
     <div class="resume-dialog-header">
         <div>
-            <span class="resume-dialog-label">CURRICULUM VITAE</span>
+            <span class="resume-dialog-label">RESUME</span>
             <h2><?php echo esc_html($member['name']); ?> - Resume</h2>
         </div>
         <button type="button" class="resume-dialog-close" aria-label="Close resume">×</button>

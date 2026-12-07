@@ -67,6 +67,72 @@ $portfolio_url = function_exists('team_portfolio_get_portfolio_url')
             background: #0c0418;
         }
 
+        .welcome-screen.is-cracking::after {
+            position: absolute;
+            z-index: 20;
+            inset: 0;
+            background: #fff;
+            content: "";
+            pointer-events: none;
+            animation: welcomeCrackFlash 1.15s ease-in both;
+        }
+
+        .welcome-fracture {
+            position: absolute;
+            z-index: 19;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .welcome-screen.is-cracking .welcome-fracture {
+            opacity: 1;
+        }
+
+        .welcome-fracture path {
+            fill: none;
+            stroke: #fff;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-width: 2.4;
+            stroke-dasharray: 1;
+            stroke-dashoffset: 1;
+            filter: drop-shadow(0 0 5px rgba(215, 164, 255, 0.95));
+        }
+
+        .welcome-screen.is-cracking .welcome-fracture path {
+            animation: welcomeCrackDraw 0.62s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+
+        .welcome-screen.is-cracking .welcome-fracture path:nth-child(2) { animation-delay: 0.04s; }
+        .welcome-screen.is-cracking .welcome-fracture path:nth-child(3) { animation-delay: 0.08s; }
+        .welcome-screen.is-cracking .welcome-fracture path:nth-child(4) { animation-delay: 0.12s; }
+        .welcome-screen.is-cracking .welcome-fracture path:nth-child(5) { animation-delay: 0.16s; }
+        .welcome-screen.is-cracking .welcome-fracture path:nth-child(6) { animation-delay: 0.2s; }
+        .welcome-screen.is-cracking .welcome-fracture path:nth-child(7) { animation-delay: 0.24s; }
+        .welcome-screen.is-cracking .welcome-fracture path:nth-child(8) { animation-delay: 0.28s; }
+        .welcome-screen.is-cracking .welcome-fracture path:nth-child(9) { animation-delay: 0.32s; }
+
+        @keyframes welcomeCrackDraw {
+            to { stroke-dashoffset: 0; }
+        }
+
+        @keyframes welcomeCrackFlash {
+            0%, 64% { opacity: 0; }
+            78% { opacity: 0.12; }
+            90%, 100% { opacity: 1; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .welcome-screen.is-cracking::after,
+            .welcome-screen.is-cracking .welcome-fracture path {
+                animation-duration: 0.01ms;
+            }
+        }
+
         /* BACKGROUND CONTAINER */
         .welcome-bg-container {
             position: absolute;
@@ -341,6 +407,18 @@ $portfolio_url = function_exists('team_portfolio_get_portfolio_url')
 
 <main class="welcome-screen">
 
+    <svg class="welcome-fracture" viewBox="0 0 1000 800" preserveAspectRatio="none" aria-hidden="true">
+        <path pathLength="1" d="M500 400 450 355 420 298 365 274 342 220 292 190 270 135" />
+        <path pathLength="1" d="M500 400 555 350 570 290 635 260 660 205 720 180 745 120" />
+        <path pathLength="1" d="M500 400 445 445 400 500 350 515 318 575 260 600 230 670" />
+        <path pathLength="1" d="M500 400 560 450 595 505 660 520 700 580 760 610 790 680" />
+        <path pathLength="1" d="M500 400 495 330 510 275 490 230 505 180" />
+        <path pathLength="1" d="M500 400 505 470 485 520 510 575 495 625" />
+        <path pathLength="1" d="M420 298 470 285 490 230" />
+        <path pathLength="1" d="M570 290 535 320 510 275" />
+        <path pathLength="1" d="M400 500 450 485 485 520" />
+    </svg>
+
     <!-- WIDE & LIVING MOVING BACKGROUND -->
     <div class="welcome-bg-container">
         <img src="<?php echo esc_url($team_img_url); ?>" alt="" class="welcome-bg-ambient" aria-hidden="true">
@@ -386,6 +464,37 @@ $portfolio_url = function_exists('team_portfolio_get_portfolio_url')
     </div>
 
 </main>
+
+<script>
+    const welcomeScreen = document.querySelector('.welcome-screen');
+    const enterPortfolioLink = document.querySelector('.enter-button');
+    let isEnteringPortfolio = false;
+
+    if (welcomeScreen && enterPortfolioLink) {
+        enterPortfolioLink.addEventListener('click', function (event) {
+            if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+                return;
+            }
+
+            event.preventDefault();
+            if (isEnteringPortfolio) {
+                return;
+            }
+            isEnteringPortfolio = true;
+
+            const destination = enterPortfolioLink.href;
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                window.location.assign(destination);
+                return;
+            }
+
+            welcomeScreen.classList.add('is-cracking');
+            window.setTimeout(function () {
+                window.location.assign(destination);
+            }, 1150);
+        });
+    }
+</script>
 
 <?php wp_footer(); ?>
 </body>
