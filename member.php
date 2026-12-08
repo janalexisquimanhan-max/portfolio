@@ -112,6 +112,7 @@ $members = array(
         'placeholder' => 'https://placehold.co/400x450/49306e/ffffff?text=Quimanhan+Jan+Alexis',
         'description' => 'I develop the application and the backend of our project and also the database.',
         'skills'      => array('PHP', 'Laravel', 'MySQL', 'Backend Development', 'Database Design'),
+        'dance_gif'   => 'alex.gif',
         'projects'    => array(
             array(
                 'id' => 'ojt-management-system',
